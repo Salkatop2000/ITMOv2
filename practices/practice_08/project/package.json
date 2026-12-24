@@ -1,0 +1,6 @@
+{
+  "name": "orbita-tasks",
+  "private": true,
+  "scripts": {"test": "bash check.sh"},
+  "devDependencies": {"puppeteer": "25.16.0"}
+}

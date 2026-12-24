@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Орбита · Мои задачи</title>
+<link rel="icon" href="orbit.svg">
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="theme.css">
+<header><div class="wrap">
+  <strong><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+    <circle cx="17" cy="17" r="13" fill="#6045cf"/>
+    <ellipse cx="17" cy="17" rx="17" ry="5" transform="rotate(-32 17 17)" fill="none" stroke="#292345" stroke-width="2"/>
+    <circle cx="28" cy="5" r="4" fill="#d4f572" stroke="#292345" stroke-width="1.5"/>
+  </svg> Орбита</strong>
+  <time id="today"></time>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div><h1>Мои задачи</h1>
+      <p id="stats" aria-live="polite">Загружаем список…</p>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="bar"></div></div>
+    </div>
+    <img src="orbit.svg" alt="">
+  </section>
+  <form class="panel panel-default" novalidate>
+    <label for="title">Новая задача</label>
+    <div class="line">
+      <input id="title" class="form-control" placeholder="Что нужно сделать?" required autocomplete="off" aria-describedby="hint message">
+      <button class="btn btn-primary" id="add" disabled>Добавить</button>
+    </div>
+    <small id="hint">До 120 символов</small>
+    <div id="message" role="alert" hidden></div>
+    <div id="notice" role="status"></div>
+  </form>
+  <section aria-label="Список задач" class="panel panel-default tasks">
+    <div class="toolbar">
+      <div id="filters" role="group" aria-label="Статус">
+        <button class="btn" data-filter="all" aria-pressed="true">Все</button>
+        <button class="btn" data-filter="open" aria-pressed="false">Активные</button>
+        <button class="btn" data-filter="done" aria-pressed="false">Готовые</button>
+      </div>
+      <label class="sr-only" for="search">Поиск по названию</label>
+      <input type="search" class="form-control" id="search" placeholder="Поиск по названию">
+    </div>
+    <div id="empty" role="status"></div>
+    <button class="btn btn-default" id="retry" hidden>Повторить загрузку</button>
+    <ul class="list-group" id="list"></ul>
+  </section>
+</main>
+<script src="app.js"></script>
+</html>
