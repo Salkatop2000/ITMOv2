@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="orbit.svg">
+<title>Орбита · Макет</title>
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:12px;background:#24203f;color:white}
+nav .btn{font-size:14px;height:36px;padding:0 10px}
+nav [aria-pressed=true]{background:#d4f572}
+</style>
+<nav aria-label="Состояния макета">
+  <strong>Макет</strong>
+  <button class="btn">Пустой список</button>
+  <button class="btn">Ввод</button>
+  <button class="btn">Загрузка</button>
+  <button class="btn">Успех</button>
+  <button class="btn">Ошибка</button>
+  <button class="btn">Готово</button>
+</nav>
+<div id="preview" inert></div>
+<template>
+<header><div class="wrap"><strong>◉ Орбита</strong><time>23 декабря 2026 г.</time></div></header>
+<main class="wrap">
+  <section class="hero"><div><h1>Мои задачи</h1>
+    <p>Выполнено 0 из 0</p><div class="progress"><div class="progress-bar"></div></div>
+  </div><img src="orbit.svg" alt=""></section>
+  <form class="panel panel-default">
+    <label for="title">Новая задача</label>
+    <div class="line"><input class="form-control" id="title" placeholder="Что нужно сделать?">
+      <button class="btn btn-primary">Добавить</button></div>
+    <small>До 120 символов</small>
+    <div id="notice"></div>
+  </form>
+  <section class="panel panel-default tasks">
+    <div class="toolbar">
+      <div id="filters"><button class="btn" aria-pressed="true">Все</button>
+      <button class="btn">Активные</button><button class="btn">Готовые</button></div>
+      <input id="search" class="form-control" placeholder="Поиск по названию">
+    </div>
+    <div id="empty"><strong>Задач пока нет</strong>Добавьте первую задачу выше.</div>
+    <ul class="list-group" id="list"></ul>
+  </section>
+</main>
+</template>
+<script>
+const buttons = [...document.querySelectorAll('nav button')];
+function preview(step) {
+  buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i===step)));
+  const panel = document.querySelector('#preview');
+  panel.replaceChildren(document.querySelector('template').content.cloneNode(true));
+  const el = selector => panel.querySelector(selector);
+  const title = 'Подготовить демо проекта';
+  if ([1,2,4].includes(step)) el('#title').value = title;
+  if (step === 2) {
+    el('.btn-primary').disabled = true;
+    el('.btn-primary').classList.add('wait');
+    el('.btn-primary').textContent = 'Сохраняем…';
+  }
+  if (step === 4) {
+    el('#notice').className = 'alert alert-danger';
+    el('#notice').removeAttribute('id');
+    el('.alert').textContent = 'Не удалось сохранить задачу. Проверьте соединение и нажмите «Добавить» ещё раз.';
+  }
+  if (step === 3 || step === 5) {
+    const done = step === 5;
+    el('#empty').remove();
+    el('p').textContent = 'Выполнено ' + Number(done) + ' из 1';
+    el('.progress-bar').style.width = done ? '100%' : '0%';
+    el('#notice').textContent = done ? 'Задача выполнена.' : 'Задача добавлена.';
+    el('#list').innerHTML = '<li class="list-group-item '+(done?'done':'open')+'"><button class="btn">'+(done?'✓':'')+'</button><span>'+title+'</span><b class="label">'+(done?'Готово':'В работе')+'</b></li>';
+  }
+}
+buttons.forEach((button,i) => button.onclick = () => preview(i));
+preview(0);
+</script>
+</html>

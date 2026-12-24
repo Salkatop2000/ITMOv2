@@ -1,0 +1,97 @@
+Запуск браузера firefox
+*** You are running in headless mode.
+Gtk-Message: 18:27:25.883: Not loading module "atk-bridge": The functionality is provided by GTK natively. Please try to not load it.
+WebDriver BiDi listening on ws://127.0.0.1:42071
+1798039646611	RemoteAgent	INFO	Perform WebSocket upgrade for incoming connection from 127.0.0.1:34948
+[GFX1-]: RenderCompositorSWGL failed mapping default framebuffer, no dt
+firefox/161.0
+RUN Пустой ответ и клавиатурный фокус
+127.0.0.1 - - [23/Dec/2026 18:27:28] "GET /?mock HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:29] "GET /vendor/bootstrap.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:29] "GET /theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:29] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:29] "GET /orbit.svg HTTP/1.1" 200 -
+PASS 1 Пустой ответ и клавиатурный фокус
+RUN Обязательное название, пробелы, превышение лимита
+127.0.0.1 - - [23/Dec/2026 18:27:29] "GET /?mock HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:29] "GET /vendor/bootstrap.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:29] "GET /theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:29] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:29] "GET /orbit.svg HTTP/1.1" 200 -
+PASS 2 Обязательное название, пробелы, превышение лимита
+RUN Двойной клик и повторный Enter во время задержки
+127.0.0.1 - - [23/Dec/2026 18:27:30] "GET /?mock HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:30] "GET /vendor/bootstrap.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:30] "GET /theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:30] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:30] "GET /orbit.svg HTTP/1.1" 200 -
+PASS 3 Двойной клик и повторный Enter во время задержки
+RUN Контроль теста · скрытая ошибка должна вызвать TimeoutError
+127.0.0.1 - - [23/Dec/2026 18:27:31] "GET /?mock HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:31] "GET /vendor/bootstrap.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:31] "GET /theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:31] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:31] "GET /orbit.svg HTTP/1.1" 200 -
+PASS 4 Контроль теста · скрытая ошибка должна вызвать TimeoutError
+RUN Ошибка записи, сохранение ввода и повторная попытка
+127.0.0.1 - - [23/Dec/2026 18:27:31] "GET /?mock HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:31] "GET /vendor/bootstrap.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:31] "GET /theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:31] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:31] "GET /orbit.svg HTTP/1.1" 200 -
+PASS 5 Ошибка записи, сохранение ввода и повторная попытка
+RUN Ошибка чтения и повторная загрузка
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /?mock HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /vendor/bootstrap.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /orbit.svg HTTP/1.1" 200 -
+PASS 6 Ошибка чтения и повторная загрузка
+RUN Поиск, фильтрация, добавление из пустой выборки
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /?mock HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /vendor/bootstrap.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /orbit.svg HTTP/1.1" 200 -
+PASS 7 Поиск, фильтрация, добавление из пустой выборки
+RUN Реальный API и JSON · создание, перезагрузка, завершение и возврат
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /vendor/bootstrap.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /orbit.svg HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /api/tasks HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "POST /api/tasks HTTP/1.1" 201 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /vendor/bootstrap.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /orbit.svg HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:32] "GET /api/tasks HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "POST /api/tasks/1/done HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "POST /api/tasks/1/reopen HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "GET /vendor/bootstrap.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "GET /theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "GET /orbit.svg HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "GET /api/tasks HTTP/1.1" 200 -
+PASS 8 Реальный API и JSON · создание, перезагрузка, завершение и возврат
+RUN Мобильный экран 360 px и длинное название
+127.0.0.1 - - [23/Dec/2026 18:27:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "GET /vendor/bootstrap.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "GET /theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "GET /orbit.svg HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "GET /api/tasks HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "POST /api/tasks HTTP/1.1" 201 -
+127.0.0.1 - - [23/Dec/2026 18:27:33] "POST /api/tasks/1/done HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:34] "POST /api/tasks HTTP/1.1" 201 -
+PASS 9 Мобильный экран 360 px и длинное название
+RUN Экспорт макета · все шесть состояний
+127.0.0.1 - - [23/Dec/2026 18:27:34] "GET /prototype.html HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:34] "GET /vendor/bootstrap.min.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:34] "GET /theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 18:27:34] "GET /orbit.svg HTTP/1.1" 200 -
+PASS 10 Экспорт макета · все шесть состояний
+Итого успешно: 10
